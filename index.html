@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MODE</title>
+    <link rel="stylesheet" href="./styles.css?v=20260621-9" />
+  </head>
+  <body>
+    <section class="onboarding" id="genderOnboarding" aria-label="首次设置">
+      <div class="onboarding-panel">
+        <p class="eyebrow">Welcome to MODE</p>
+        <h1>你希望 MODE 如何为你呈现穿搭？</h1>
+        <p>这个选择用于调整示例衣橱、推荐表达和默认界面，之后可以随时修改。</p>
+        <div class="gender-options">
+          <button type="button" data-gender="female">
+            <strong>女性</strong>
+            <span>女装与女性化造型示例</span>
+          </button>
+          <button type="button" data-gender="male">
+            <strong>男性</strong>
+            <span>男装与男性化造型示例</span>
+          </button>
+          <button type="button" data-gender="neutral">
+            <strong>中性 / 无性别</strong>
+            <span>不限定性别的穿搭表达</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <main class="app-shell">
+      <section class="phone-frame">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">MODE</p>
+            <h1>今日造型</h1>
+          </div>
+          <button class="icon-button" id="resetDemo" title="恢复示例衣橱" aria-label="恢复示例衣橱">
+            <span aria-hidden="true">↻</span>
+          </button>
+        </header>
+
+        <section class="hero-panel">
+          <div class="cute-stickers" aria-hidden="true">
+            <span class="cute-bow">୨୧</span>
+            <span class="cute-heart">♡</span>
+            <span class="cute-star">✦</span>
+          </div>
+          <div class="fortune">
+            <span class="fortune-dot" id="fortuneDot"></span>
+            <div>
+              <p>今日幸运色</p>
+              <strong id="fortuneColor">粉色</strong>
+            </div>
+          </div>
+          <div class="hero-copy">
+            <h2 id="lookTitle">甜酷拍摄感</h2>
+            <p id="lookReason">用幸运色做点缀，整套会更自然，也更适合出片。</p>
+          </div>
+          <div class="look-board" id="lookBoard"></div>
+          <div class="hero-actions">
+            <button class="primary-button" id="generateLook">
+              <span aria-hidden="true">✨</span>
+              换一套
+            </button>
+            <button class="ghost-button" id="saveLook">
+              <span aria-hidden="true">♡</span>
+              收藏
+            </button>
+          </div>
+        </section>
+
+        <section class="weather-panel" aria-label="今日天气穿搭">
+          <span class="cute-weather-mark" aria-hidden="true">☁︎</span>
+          <div>
+            <p class="eyebrow">Weather Styling</p>
+            <h3 id="weatherTitle">今日 24°C · 适合轻薄外套</h3>
+            <p id="weatherHint">开启定位后，MODE 会按实时天气调整今日搭配。</p>
+          </div>
+          <button class="mini-button" id="updateWeather" type="button">定位更新</button>
+        </section>
+
+        <section class="checkin-panel home-checkin">
+          <div>
+            <p class="eyebrow">Daily Check-in</p>
+            <strong id="checkinTitle">今日签到</strong>
+            <span id="checkinStreak">连续 0 天</span>
+            <small id="checkinHint">签到获得 ModeScore +2</small>
+          </div>
+          <button class="primary-button" id="dailyCheckin" type="button">签到 +2</button>
+        </section>
+
+        <section class="scene-panel" aria-label="今日场景">
+          <div class="section-head compact">
+            <div>
+              <p class="eyebrow">Today's Plan</p>
+              <h3>今天要去哪里？</h3>
+            </div>
+          </div>
+          <div class="scene-options" id="sceneOptions">
+            <button class="scene-button active" type="button" data-scene="学校">学校</button>
+            <button class="scene-button" type="button" data-scene="工作">工作</button>
+            <button class="scene-button" type="button" data-scene="约会">约会</button>
+            <button class="scene-button" type="button" data-scene="旅行">旅行</button>
+          </div>
+          <div class="travel-fields" id="travelFields">
+            <div class="field-group">
+              <label>
+                目的地
+                <input id="tripDestination" placeholder="例如：杭州" />
+              </label>
+              <label>
+                天数
+                <select id="tripDays">
+                  <option value="2">2 天</option>
+                  <option value="3" selected>3 天</option>
+                  <option value="4">4 天</option>
+                  <option value="5">5 天</option>
+                  <option value="7">7 天</option>
+                </select>
+              </label>
+            </div>
+            <button class="primary-button full" id="generateTrip" type="button">生成旅行穿搭</button>
+          </div>
+          <div class="scene-result" id="sceneResult"></div>
+        </section>
+
+        <nav class="tabs" aria-label="主要功能">
+          <button class="tab active" data-view="closet">衣橱</button>
+          <button class="tab" data-view="add">录入</button>
+          <button class="tab" data-view="wigs">假发</button>
+          <button class="tab" data-view="accessories">配饰</button>
+          <button class="tab" data-view="calendar">日历</button>
+          <button class="tab" data-view="settings">我的</button>
+        </nav>
+
+        <section class="view active" id="closetView">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Wardrobe</p>
+              <h3>我的衣橱</h3>
+            </div>
+            <span class="count-pill" id="itemCount">0 件</span>
+          </div>
+          <div class="filter-row" id="filterRow"></div>
+          <div class="item-grid" id="itemGrid"></div>
+        </section>
+
+        <section class="view" id="addView">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Add Item</p>
+              <h3>录入新单品</h3>
+            </div>
+          </div>
+          <form class="add-form" id="itemForm">
+            <label class="image-picker">
+              <input id="photoInput" type="file" accept="image/*" />
+              <span id="photoPreviewText">上传照片</span>
+              <img id="photoPreview" alt="" />
+            </label>
+
+            <div class="ai-recognition" id="aiRecognition">
+              <div>
+                <p class="eyebrow">AI Vision</p>
+                <strong id="aiStatus">上传图片后可自动识别</strong>
+                <p id="aiHint">先识别主颜色、类别和风格，确认后再保存。</p>
+              </div>
+              <button class="mini-button" type="button" id="applyAiResult" disabled>采用</button>
+            </div>
+
+            <div class="field-group">
+              <label>
+                名称
+                <input id="itemName" required placeholder="例如：粉色针织开衫" />
+              </label>
+              <label>
+                类别
+                <select id="itemCategory">
+                  <option>上衣</option>
+                  <option>下装</option>
+                  <option>外套</option>
+                  <option>连衣裙</option>
+                  <option>鞋子</option>
+                  <option>包包</option>
+                  <option>配饰</option>
+                  <option>假发</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="field-group">
+              <label>
+                主颜色
+                <select id="itemColor">
+                  <option>粉色</option>
+                  <option>白色</option>
+                  <option>黑色</option>
+                  <option>蓝色</option>
+                  <option>棕色</option>
+                  <option>红色</option>
+                  <option>绿色</option>
+                  <option>银色</option>
+                </select>
+              </label>
+              <label>
+                风格
+                <select id="itemStyle">
+                  <option>甜妹</option>
+                  <option>甜酷</option>
+                  <option>辣妹</option>
+                  <option>韩系</option>
+                  <option>法式</option>
+                  <option>御姐</option>
+                  <option>复古</option>
+                  <option>清冷</option>
+                  <option>通勤</option>
+                </select>
+              </label>
+            </div>
+
+            <label>
+              场景
+              <select id="itemScene">
+                <option>拍摄</option>
+                <option>日常</option>
+                <option>约会</option>
+                <option>通勤</option>
+                <option>直播</option>
+                <option>旅行</option>
+              </select>
+            </label>
+
+            <div class="wig-fields" id="wigFields">
+              <div class="field-group">
+                <label>
+                  发色
+                  <input id="wigColor" placeholder="例如：粉棕、黑茶、奶茶棕" />
+                </label>
+                <label>
+                  发型
+                  <input id="wigShape" placeholder="例如：长卷发、波波头" />
+                </label>
+              </div>
+            </div>
+
+            <div class="accessory-fields" id="accessoryFields">
+              <label>
+                配饰类型
+                <select id="accessoryType">
+                  <option>发箍</option>
+                  <option>发夹</option>
+                  <option>发带</option>
+                  <option>帽子</option>
+                  <option>耳饰</option>
+                  <option>项链</option>
+                  <option>戒指</option>
+                  <option>手链</option>
+                  <option>手表</option>
+                  <option>腰带</option>
+                  <option>围巾</option>
+                  <option>眼镜</option>
+                  <option>其他配饰</option>
+                </select>
+              </label>
+            </div>
+
+            <button class="primary-button full" type="submit">
+              <span aria-hidden="true">＋</span>
+              保存到衣橱
+            </button>
+          </form>
+        </section>
+
+        <section class="view" id="wigsView">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Wigs</p>
+              <h3>假发造型库</h3>
+            </div>
+            <span class="count-pill" id="wigCount">0 顶</span>
+          </div>
+          <div class="item-grid" id="wigGrid"></div>
+        </section>
+
+        <section class="view" id="accessoriesView">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Accessories</p>
+              <h3>我的配饰</h3>
+            </div>
+            <span class="count-pill" id="accessoryCount">0 件</span>
+          </div>
+          <div class="filter-row" id="accessoryFilterRow"></div>
+          <div class="item-grid" id="accessoryGrid"></div>
+        </section>
+
+        <section class="view" id="calendarView">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">OOTD Calendar</p>
+              <h3>穿搭日历</h3>
+            </div>
+          </div>
+          <div class="timeline" id="timeline"></div>
+        </section>
+
+        <section class="view" id="settingsView">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">My MODE</p>
+              <h3>我的穿搭成长</h3>
+            </div>
+          </div>
+
+          <section class="score-hero">
+            <div class="score-main">
+              <span>ModeScore</span>
+              <strong id="modeScore">0</strong>
+              <small id="scoreGrowth">本周成长 +0</small>
+            </div>
+            <div class="score-level">
+              <span id="levelName">Style Seed</span>
+              <strong id="closetPersona">风格探索者</strong>
+              <div class="score-progress"><span id="scoreProgress"></span></div>
+              <small id="nextLevel">距离下一称号还差 100</small>
+            </div>
+          </section>
+
+          <section class="profile-section">
+            <div class="section-head compact">
+              <div>
+                <p class="eyebrow">Mode DNA</p>
+                <h3>我的风格基因</h3>
+              </div>
+            </div>
+            <div class="dna-list" id="modeDna"></div>
+          </section>
+
+          <section class="profile-section">
+            <div class="section-head compact">
+              <div>
+                <p class="eyebrow">Daily Tasks</p>
+                <h3>今日成长</h3>
+              </div>
+            </div>
+            <div class="task-list" id="dailyTasks"></div>
+          </section>
+
+          <div class="section-head settings-title">
+            <div>
+              <p class="eyebrow">Personal Style</p>
+              <h3>主题设置</h3>
+            </div>
+          </div>
+          <div class="settings-panel">
+            <label>
+              穿搭表达
+              <select id="genderSelect">
+                <option value="female">女性</option>
+                <option value="male">男性</option>
+                <option value="neutral">中性 / 无性别</option>
+              </select>
+            </label>
+            <label>
+              星座
+              <select id="zodiacSelect">
+                <option>白羊座</option>
+                <option>金牛座</option>
+                <option>双子座</option>
+                <option>巨蟹座</option>
+                <option>狮子座</option>
+                <option>处女座</option>
+                <option>天秤座</option>
+                <option>天蝎座</option>
+                <option>射手座</option>
+                <option>摩羯座</option>
+                <option>水瓶座</option>
+                <option>双鱼座</option>
+              </select>
+            </label>
+
+            <div class="theme-card-grid" id="themeCards">
+              <button class="theme-card" type="button" data-theme="fresh">
+                <span class="theme-swatch fresh-swatch"></span>
+                <strong>清新治愈风</strong>
+                <small>自然、清新、治愈、柔和</small>
+              </button>
+              <button class="theme-card" type="button" data-theme="clean">
+                <span class="theme-swatch clean-swatch"></span>
+                <strong>简约高级风</strong>
+                <small>简约、质感、利落、黑白</small>
+              </button>
+              <button class="theme-card" type="button" data-theme="dopamine">
+                <span class="theme-swatch dopamine-swatch"></span>
+                <strong>多巴胺活力风</strong>
+                <small>活泼、明亮、快乐、年轻</small>
+              </button>
+              <button class="theme-card" type="button" data-theme="korean">
+                <span class="theme-swatch korean-swatch"></span>
+                <strong>韩系温柔风</strong>
+                <small>温柔、氛围、韩系、优雅</small>
+              </button>
+              <button class="theme-card" type="button" data-theme="future">
+                <span class="theme-swatch future-swatch"></span>
+                <strong>酷炫未来风</strong>
+                <small>科技、酷感、未来、潮流</small>
+              </button>
+              <button class="theme-card" type="button" data-theme="retro">
+                <span class="theme-swatch retro-swatch"></span>
+                <strong>复古胶片风</strong>
+                <small>复古、胶片、怀旧、文艺</small>
+              </button>
+              <button class="theme-card" type="button" data-theme="sketch">
+                <span class="theme-swatch sketch-swatch"></span>
+                <strong>插画手绘风</strong>
+                <small>手绘、趣味、创意、温暖</small>
+              </button>
+              <button class="theme-card" type="button" data-theme="light">
+                <span class="theme-swatch light-swatch"></span>
+                <strong>极简轻量风</strong>
+                <small>极简、轻量、干净、高效</small>
+              </button>
+              <button class="theme-card" type="button" data-theme="magazine">
+                <span class="theme-swatch magazine-swatch"></span>
+                <strong>时尚杂志风</strong>
+                <small>时尚、大气、杂志、品质</small>
+              </button>
+              <button class="theme-card" type="button" data-theme="cute">
+                <span class="theme-swatch cute-swatch"></span>
+                <strong>可爱卡通风</strong>
+                <small>可爱、卡通、甜美、软萌</small>
+              </button>
+            </div>
+
+            <div class="field-group">
+              <label>
+                按钮颜色
+                <input id="accentColor" type="color" value="#111111" />
+              </label>
+              <label class="background-upload">
+                背景图
+                <input id="backgroundInput" type="file" accept="image/*" />
+                <span id="backgroundLabel">选择图片</span>
+              </label>
+            </div>
+
+            <button class="ghost-action" id="clearBackground" type="button">清除背景图</button>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="./app.js?v=20260621-9"></script>
+  </body>
+</html>
